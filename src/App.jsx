@@ -1,33 +1,46 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import Footer from "./components/Footer"
+import Header2 from "./components/Header2"
+import portada from "./assets/Inicio_portada.webp"
+import { useState } from "react"
+import VerListaModal from "./components/VerListaModal"
+import ListaPelicula from "./components/ListaPelicula"
 
 function App() {
-  const [count, setCount] = useState(0)
+ const [isModalOpen, setisModalOpen] = useState(false)
+ const [verLista, setverLista] = useState(() => {
+  const storedList = localStorage.getItem('verLista')
+  return storedList ? JSON.parse(storedList) : []
+})
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+     <div
+        className="min-h-screen flex flex-col text-neutral-100"
+        style={{
+          backgroundImage: `url(${portada})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundAttachment: "fixed",
+        }}
+      >
+      {/* Overlay oscuro */}
+        <div className="bg-black/50 flex flex-col min-h-screen">
+          <Header2 setisModalOpen={setisModalOpen} />    
+          <VerListaModal
+        isModalOpen={isModalOpen}
+        setisModalOpen={setisModalOpen}
+        verLista={verLista}
+        setverLista={setverLista} 
+        />
+        <ListaPelicula
+        verLista={verLista}
+        setverLista={setverLista}
+        />
+          <Footer />
+        </div>      
+    </div>
+      
+      
     </>
   )
 }
